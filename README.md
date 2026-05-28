@@ -14,7 +14,123 @@
 * [cite_start]**`Repository<T>`**: Узагальнений (generic) in-memory репозиторій для виконання базових CRUD-операцій[cite: 63].
 * **`ControllerBase` / `MainController`**: Контролери, які реєструють сенсори та прилади, а також реагують на події зміни стану (`SensorValueChanged`).
 * **`SensorBase` / `TemperatureSensor`**: Сенсори, що надають метод `ReadValue()` та генерують події `ValueChanged` при зміні показників.
+```mermaid
+classDiagram
+    %% Interfaces
+    class ISensor {
+        <<interface>>
+        +double Value
+        +event ValueChanged
+        +ReadValue() double
+    }
 
+    class IDevice {
+        <<interface>>
+        +string Id
+        +bool IsOn
+        +TurnOn()
+        +TurnOff()
+        +ExecuteCommand(string command)
+    }
+
+    class IController {
+        <<interface>>
+        +Update()
+    }
+
+    class IRepository~T~ {
+        <<interface>>
+        +Add(T item)
+        +Remove(string id)
+        +GetAll() IEnumerable~T~
+    }
+
+    %% Base Classes
+    class SensorBase {
+        <<abstract>>
+        -double _currentValue
+        +event ValueChanged
+        #RaiseValueChanged(double newValue)
+    }
+
+    class DeviceBase {
+        <<abstract>>
+        +string Id
+        +string Name
+        +bool IsOn
+    }
+
+    %% Concrete Classes
+    class TemperatureSensor {
+        +ReadValue() double
+    }
+
+    class LightDevice {
+        +Toggle()
+    }
+
+    class MainController {
+        -List~ISensor~ _sensors
+        -List~IDevice~ _devices
+        +OnSensorChanged(object sender, double newValue)
+    }
+
+    %% Patterns: Decorator
+    class DeviceDecorator {
+        <<abstract>>
+        #IDevice _decoratedDevice
+    }
+
+    class EnergySaverDecorator {
+        +AutoShutdown()
+    }
+
+    %% Patterns: Facade & Repository
+    class Repository~T~ {
+        -List~T~ _items
+    }
+
+    class SmartHomeFacade {
+        -IDeviceManager _deviceManager
+        -IRepository~ISensor~ _sensors
+        -IRepository~IController~ _controllers
+        +StartSystem()
+        +GetStatusReport()
+    }
+
+    %% State & DTO
+    class SmartHomeStateDTO {
+        +List~DeviceDTO~ Devices
+        +List~SensorDTO~ Sensors
+    }
+
+    class StateSerializer {
+        +Serialize(SmartHomeFacade facade)
+        +Deserialize() SmartHomeStateDTO
+    }
+
+    %% Relationships
+    ISensor <|.. SensorBase
+    SensorBase <|-- TemperatureSensor
+    
+    IDevice <|.. DeviceBase
+    DeviceBase <|-- LightDevice
+    
+    IDevice <|.. DeviceDecorator
+    DeviceDecorator <|-- EnergySaverDecorator
+    DeviceDecorator o-- IDevice : wraps
+    
+    IController <|.. MainController
+    IRepository <|.. Repository
+    
+    SmartHomeFacade --> IRepository : uses
+    SmartHomeFacade --> IController : coordinates
+    
+    MainController --> ISensor : observes
+    MainController --> IDevice : controls
+    
+    StateSerializer ..> SmartHomeStateDTO : creates 
+```
 
 ##  Застосовані патерни проєктування
 
