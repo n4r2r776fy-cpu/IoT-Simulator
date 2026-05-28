@@ -1,0 +1,12 @@
+D:\IoT Simulator\IoT Simulator\SmartHome.Domain\obj\Debug\net10.0\SmartHome.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\IoT Simulator\IoT Simulator\SmartHome.Domain\obj\Debug\net10.0\SmartHome.Domain.AssemblyInfoInputs.cache
+D:\IoT Simulator\IoT Simulator\SmartHome.Domain\obj\Debug\net10.0\SmartHome.Domain.AssemblyInfo.cs
+D:\IoT Simulator\IoT Simulator\SmartHome.Domain\obj\Debug\net10.0\SmartHome.Domain.csproj.CoreCompileInputs.cache
+D:\IoT Simulator\IoT Simulator\SmartHome.Domain\obj\Debug\net10.0\SmartHome.Domain.sourcelink.json
+D:\IoT Simulator\IoT Simulator\SmartHome.Domain\bin\Debug\net10.0\SmartHome.Domain.deps.json
+D:\IoT Simulator\IoT Simulator\SmartHome.Domain\bin\Debug\net10.0\SmartHome.Domain.dll
+D:\IoT Simulator\IoT Simulator\SmartHome.Domain\bin\Debug\net10.0\SmartHome.Domain.pdb
+D:\IoT Simulator\IoT Simulator\SmartHome.Domain\obj\Debug\net10.0\SmartHome.Domain.dll
+D:\IoT Simulator\IoT Simulator\SmartHome.Domain\obj\Debug\net10.0\refint\SmartHome.Domain.dll
+D:\IoT Simulator\IoT Simulator\SmartHome.Domain\obj\Debug\net10.0\SmartHome.Domain.pdb
+D:\IoT Simulator\IoT Simulator\SmartHome.Domain\obj\Debug\net10.0\ref\SmartHome.Domain.dll

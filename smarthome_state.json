@@ -1,0 +1,27 @@
+{
+  "Devices": [
+    {
+      "Id": "light-1",
+      "IsOn": true,
+      "Type": "LightDevice"
+    }
+  ],
+  "Sensors": [
+    {
+      "Id": "temp-1",
+      "Type": "TemperatureSensor",
+      "LastValue": 25.992050046691233
+    }
+  ],
+  "Controllers": [
+    {
+      "Type": "MainController",
+      "SensorIds": [
+        "temp-1"
+      ],
+      "DeviceIds": [
+        "light-1"
+      ]
+    }
+  ]
+}
